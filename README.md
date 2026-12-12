@@ -5,17 +5,21 @@ A responsive React + Vite frontend for a Cambodian community forest ecotourism w
 ## Included
 
 **Public website**
-- One scrolling page with Home, About, Destinations, Experiences, Gallery and Contact sections
-- Sticky navigation that highlights the section you are viewing (and smooth-scrolls on click)
+- One scrolling page with Home, About, Destinations, Experiences, Gallery, Reviews, FAQ and Contact sections
+- Sticky navigation that highlights the section you are viewing (and smooth-scrolls on click); menu links come from the admin
 - Khmer / English language toggle for the whole page
 - Booking request modal that saves a real booking with a reference number
 - Contact form that saves a real message to the admin inbox
-- Destinations and gallery read live from the same data the dashboard edits
+- Destinations, experiences, gallery, reviews, FAQ and navigation all read live from the same data the dashboard edits
 
 **Admin dashboard**
 - Email + password login with a hashed password and 8-hour session
 - Dashboard: real counts (total/pending bookings, active destinations, unread messages), real 12-month booking chart, top destinations, latest messages
 - Destinations: create, edit, delete, publish/hide, image preview
+- Experiences: create, edit, delete, publish/hide, choose an icon, reorder the public experience cards
+- Navigation: add, rename, reorder, hide/show and delete public menu links (English + Khmer), pointing to a page section or a custom URL
+- Reviews: add visitor testimonials with country and star rating, publish/hide, delete
+- FAQ: create bilingual question/answer pairs, reorder, publish/hide, delete
 - Bookings: search, status tabs, confirm/cancel, detail view, delete, CSV export
 - Gallery: add by URL or upload a local image (max 1.5 MB), rename captions, delete
 - Messages: read/unread, search, reply by email, delete
@@ -65,7 +69,8 @@ Open `http://localhost:5173/admin` directly, or use the footer “Admin portal�
 The account is created in the browser on first sign-in. Change both credentials in **Settings → Administrator access**.
 
 ## Where data lives
-- All records (bookings, destinations, gallery, messages, settings) are stored in **localStorage** under `cfet-db-v1`.
+- All records (bookings, destinations, experiences, navigation, reviews, FAQ, gallery, messages, settings) are stored in **localStorage** under `cfet-db-v1`.
+- Data saved by an older version is upgraded automatically: any missing content types are filled from the seed content.
 - The admin session lives in **sessionStorage** and expires after 8 hours.
 - Data is per browser and per device. Use **Settings → Export backup** to move it.
 
@@ -75,6 +80,29 @@ npm run build
 ```
 
 Static production output is generated in `dist/`.
+
+## Deploy to Vercel
+
+This project is configured for Vercel as a static Vite SPA (`vercel.json` includes a rewrite so `/admin` works).
+
+1. Push this repository to GitHub (already configured as `origin`).
+2. In [Vercel](https://vercel.com/new), click **Add New Project** and import the GitHub repo.
+3. Use these settings (Vercel usually auto-detects them):
+   - **Framework Preset:** Vite
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Click **Deploy**.
+
+After deployment:
+- Public site: `https://<your-project>.vercel.app/`
+- Admin dashboard: `https://<your-project>.vercel.app/admin`
+
+CLI alternative (if you have Vercel CLI installed and logged in):
+```bash
+npm i -g vercel
+vercel
+vercel --prod
+```
 
 ## Customize
 - Public single page: `src/main.jsx`

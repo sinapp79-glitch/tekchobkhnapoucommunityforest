@@ -32,3 +32,6 @@ coverage/
 
 # Local temporary files
 *.local
+
+# Vercel
+.vercel
