@@ -13,6 +13,10 @@ import {
   LogOut,
   Bell,
   ArrowUpRight,
+  Compass,
+  ListTree,
+  Star,
+  MessageCircleQuestion,
 } from "lucide-react";
 import {
   getSession,
@@ -23,6 +27,10 @@ import { ToastProvider } from "./ui";
 import Login from "./Login";
 import Dashboard from "./Dashboard";
 import DestinationsAdmin from "./DestinationsAdmin";
+import ExperiencesAdmin from "./ExperiencesAdmin";
+import NavigationAdmin from "./NavigationAdmin";
+import ReviewsAdmin from "./ReviewsAdmin";
+import FaqAdmin from "./FaqAdmin";
 import BookingsAdmin from "./BookingsAdmin";
 import GalleryAdmin from "./GalleryAdmin";
 import MessagesAdmin from "./MessagesAdmin";
@@ -31,6 +39,10 @@ import SettingsAdmin from "./SettingsAdmin";
 const MENU = [
   ["Dashboard", LayoutDashboard],
   ["Destinations", Map],
+  ["Experiences", Compass],
+  ["Navigation", ListTree],
+  ["Reviews", Star],
+  ["FAQ", MessageCircleQuestion],
   ["Bookings", CalendarCheck],
   ["Gallery", Images],
   ["Messages", MessageCircle],
@@ -69,6 +81,9 @@ export default function AdminRoot({ onExit }) {
   }
 
   const adminEmail = db.auth?.email || session.email;
+  const profile = db.profile || {};
+  const adminName = profile.name || "Administrator";
+  const avatar = profile.avatar || "";
 
   return (
     <ToastProvider>
@@ -108,9 +123,11 @@ export default function AdminRoot({ onExit }) {
 
           <div className="sidebar-bottom">
             <div className="admin-profile">
-              <div className="avatar">AD</div>
+              <div className="avatar">
+                {avatar ? <img src={avatar} alt={adminName} /> : "AD"}
+              </div>
               <div>
-                <b>Administrator</b>
+                <b>{adminName}</b>
                 <small>{adminEmail}</small>
               </div>
             </div>
@@ -148,7 +165,7 @@ export default function AdminRoot({ onExit }) {
                 {counts.Messages > 0 && <i />}
               </button>
               <div className="avatar" title={adminEmail}>
-                AD
+                {avatar ? <img src={avatar} alt={adminName} /> : "AD"}
               </div>
             </div>
           </header>
@@ -158,6 +175,10 @@ export default function AdminRoot({ onExit }) {
               <Dashboard db={db} onOpen={open} />
             )}
             {section === "Destinations" && <DestinationsAdmin db={db} />}
+            {section === "Experiences" && <ExperiencesAdmin db={db} />}
+            {section === "Navigation" && <NavigationAdmin db={db} />}
+            {section === "Reviews" && <ReviewsAdmin db={db} />}
+            {section === "FAQ" && <FaqAdmin db={db} />}
             {section === "Bookings" && <BookingsAdmin db={db} />}
             {section === "Gallery" && <GalleryAdmin db={db} />}
             {section === "Messages" && <MessagesAdmin db={db} />}

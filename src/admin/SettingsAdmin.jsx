@@ -7,12 +7,15 @@ import {
   Upload,
   RotateCcw,
   CheckCircle2,
+  Camera,
+  Trash2,
 } from "lucide-react";
 import {
   changeCredentials,
   getDb,
   importDb,
   resetDb,
+  saveProfile,
   saveSettings,
 } from "../lib/db";
 import { downloadFile } from "../lib/format";
@@ -30,7 +33,43 @@ export default function SettingsAdmin({ db }) {
   const [secError, setSecError] = useState("");
   const [secBusy, setSecBusy] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState("");
   const importRef = useRef(null);
+  const avatarRef = useRef(null);
+
+  const MAX_AVATAR_BYTES = 1.5 * 1024 * 1024;
+  const avatar = db.profile?.avatar || "";
+
+  const uploadAvatar = (file) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setAvatarError("Please choose an image file (PNG, JPG, WebP or GIF).");
+      return;
+    }
+    if (file.size > MAX_AVATAR_BYTES) {
+      setAvatarError("Image is too large. Choose a file under 1.5 MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        saveProfile({ avatar: String(reader.result) });
+        setAvatarError("");
+        toast("Profile photo updated");
+      } catch (err) {
+        setAvatarError(err.message || "Could not save that image.");
+      }
+    };
+    reader.onerror = () => setAvatarError("Could not read that file.");
+    reader.readAsDataURL(file);
+    if (avatarRef.current) avatarRef.current.value = "";
+  };
+
+  const removeAvatar = () => {
+    saveProfile({ avatar: "" });
+    setAvatarError("");
+    toast("Profile photo removed", "info");
+  };
 
   const bytes = new Blob([JSON.stringify(db)]).size;
   const storageLabel =
@@ -199,6 +238,45 @@ export default function SettingsAdmin({ db }) {
         </section>
 
         <div className="settings-col">
+          <section className="panel">
+            <div className="panel-heading">
+              <div>
+                <h3>Administrator profile</h3>
+                <p>Photo shown in the sidebar and top bar</p>
+              </div>
+              <Camera size={18} className="panel-icon" />
+            </div>
+            <div className="profile-photo-row">
+              <span className="avatar profile-avatar">
+                {avatar ? <img src={avatar} alt="Administrator profile" /> : "AD"}
+              </span>
+              <div className="profile-photo-copy">
+                <b>{db.profile?.name || "Administrator"}</b>
+                <small>Stored in this browser. Maximum size 1.5 MB.</small>
+                <div className="settings-actions">
+                  <label className="btn btn-outline btn-small file-btn">
+                    <Upload size={15} /> {avatar ? "Change photo" : "Upload photo"}
+                    <input
+                      ref={avatarRef}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      onChange={(e) => uploadAvatar(e.target.files?.[0])}
+                    />
+                  </label>
+                  {avatar && (
+                    <button
+                      className="btn btn-outline btn-small danger-outline"
+                      onClick={removeAvatar}
+                    >
+                      <Trash2 size={15} /> Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+            {avatarError && <p className="ui-inline-error">{avatarError}</p>}
+          </section>
+
           <section className="panel">
             <div className="panel-heading">
               <div>

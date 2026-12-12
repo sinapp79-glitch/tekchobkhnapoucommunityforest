@@ -23,7 +23,7 @@ A responsive React + Vite frontend for a Cambodian community forest ecotourism w
 - Bookings: search, status tabs, confirm/cancel, detail view, delete, CSV export
 - Gallery: add by URL or upload a local image (max 1.5 MB), rename captions, delete
 - Messages: read/unread, search, reply by email, delete
-- Settings: website details, change login email/password, JSON backup export/import, reset demo data
+- Settings: administrator profile photo upload, website details, change login email/password, JSON backup export/import, reset demo data
 
 ## Requirements
 - Node.js 18+ recommended
@@ -69,7 +69,8 @@ Open `http://localhost:5173/admin` directly, or use the footer “Admin portal�
 The account is created in the browser on first sign-in. Change both credentials in **Settings → Administrator access**.
 
 ## Where data lives
-- All records (bookings, destinations, experiences, navigation, reviews, FAQ, gallery, messages, settings) are stored in **localStorage** under `cfet-db-v1`.
+- All records (bookings, destinations, experiences, navigation, reviews, FAQ, gallery, messages, settings, admin profile) are stored in **localStorage** under `cfet-db-v1`.
+- Profile photos are stored as base64 data URLs, like gallery uploads, and are limited to 1.5 MB.
 - Data saved by an older version is upgraded automatically: any missing content types are filled from the seed content.
 - The admin session lives in **sessionStorage** and expires after 8 hours.
 - Data is per browser and per device. Use **Settings → Export backup** to move it.

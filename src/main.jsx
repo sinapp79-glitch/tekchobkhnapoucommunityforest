@@ -7,10 +7,11 @@ import {
   LayoutDashboard, Images, Map, CalendarCheck, Settings, LogOut, Bell,
   TrendingUp, Eye, MoreHorizontal, Phone, Mail, Clock, Instagram, Facebook,
   Youtube, CheckCircle2, Sprout, TentTree, Waves, Binoculars, Footprints,
-  Home, Info, BookOpen, MessageCircle, UserRound, Image as ImageIcon
+  Home, Info, BookOpen, MessageCircle, UserRound, Image as ImageIcon, Star
 } from "lucide-react";
 import "./styles.css";
 import AdminRoot from "./admin/AdminRoot";
+import { experienceIcon } from "./lib/icons";
 import {
   addBooking,
   addMessage,
@@ -62,6 +63,10 @@ const copy = {
     noResults: "No destinations match your search.", contactTitle: "Let's plan something meaningful.",
     contactText: "Have a question or want to learn more about visiting a community forest? We'd love to hear from you.",
     message: "Your message", sendMessage: "Send message", address: "Cambodia",
+    reviewsEyebrow: "TRAVELLER STORIES", reviewsTitle: "Loved by curious travellers.",
+    reviewsText: "Real words from guests who explored Cambodia's community forests with local guides.",
+    faqEyebrow: "GOOD TO KNOW", faqTitle: "Frequently asked questions",
+    faqText: "Everything you need to know before your visit.",
     sample: "Sample content for UI preview", demo: "DEMO UI"
   },
   KH: {
@@ -105,16 +110,13 @@ const copy = {
     noResults: "មិនមានគោលដៅដែលត្រូវនឹងការស្វែងរកទេ។", contactTitle: "តោះរៀបចំដំណើរដ៏មានអត្ថន័យ។",
     contactText: "ប្រសិនបើអ្នកមានសំណួរ ឬចង់ដឹងបន្ថែមអំពីការទស្សនាព្រៃឈើសហគមន៍ សូមទាក់ទងមកយើង។",
     message: "សាររបស់អ្នក", sendMessage: "ផ្ញើសារ", address: "ប្រទេសកម្ពុជា",
+    reviewsEyebrow: "រឿងរ៉ាវអ្នកធ្វើដំណើរ", reviewsTitle: "ទទួលបានការស្រឡាញ់ពីភ្ញៀវដែលចង់ស្វែងយល់។",
+    reviewsText: "មតិពិតពីភ្ញៀវដែលបានទស្សនាព្រៃឈើសហគមន៍កម្ពុជា ជាមួយមគ្គុទ្ទេសក៍មូលដ្ឋាន។",
+    faqEyebrow: "គួរដឹង", faqTitle: "សំណួរញឹកញាប់",
+    faqText: "អ្វីៗដែលអ្នកគួរដឹងមុនពេលទស្សនា។",
     sample: "ព័ត៌មានគំរូសម្រាប់ UI", demo: "គំរូ UI"
   }
 };
-
-const experiences = [
-  { icon: Footprints, title: "Guided forest walks", kh: "ដើរទស្សនាព្រៃជាមួយមគ្គុទ្ទេសក៍", text: "Follow quiet trails and learn about native plants and forest life." },
-  { icon: Binoculars, title: "Bird & wildlife watching", kh: "មើលសត្វស្លាប និងសត្វព្រៃ", text: "Observe wildlife respectfully with knowledgeable local guides." },
-  { icon: Users, title: "Community encounters", kh: "ជួបជាមួយសហគមន៍", text: "Share stories, traditions and everyday life with local hosts." },
-  { icon: TentTree, title: "Nature camping", kh: "បោះតង់ក្នុងធម្មជាតិ", text: "Slow down and enjoy a mindful night close to nature." }
-];
 
 const isFileMode = window.location.protocol === "file:";
 const hashRouting = isFileMode || /^#\//.test(window.location.hash);
@@ -159,8 +161,21 @@ function App() {
     };
   }, []);
 
-  const sectionIds = ["home", "about", "destinations", "experiences", "gallery", "contact"];
-  const navItems = t.nav.map((label, i) => ({ label, id: sectionIds[i] }));
+  const sectionIds = ["home", "about", "destinations", "experiences", "gallery", "reviews", "faq", "contact"];
+  const liveNavigation = useMemo(
+    () => db.navigation.filter((n) => n.active !== false),
+    [db.navigation]
+  );
+  const navItems = useMemo(
+    () =>
+      liveNavigation.map((n) => ({
+        id: n.id,
+        label: lang === "KH" ? n.kh || n.label : n.label,
+        kind: n.kind === "url" ? "url" : "section",
+        target: n.target,
+      })),
+    [liveNavigation, lang]
+  );
 
   const scrollTo = (id) => {
     setMenuOpen(false);
@@ -221,6 +236,10 @@ function App() {
     return matches && category;
   }), [liveDestinations, query, activeFilter]);
 
+  const liveExperiences = useMemo(() => db.experiences.filter((e) => e.active !== false), [db.experiences]);
+  const liveReviews = useMemo(() => db.reviews.filter((r) => r.active !== false), [db.reviews]);
+  const liveFaqs = useMemo(() => db.faqs.filter((f) => f.active !== false), [db.faqs]);
+
   return <div className={lang === "KH" ? "app khmer" : "app"}>
     {!admin ? <>
       <header className="site-header">
@@ -230,7 +249,9 @@ function App() {
             <span className="brand-copy"><strong>{(db.settings.siteName || "Community Forest").toUpperCase()}</strong><small>{db.settings.siteTagline || "ECOTOURISM · CAMBODIA"}</small></span>
           </button>
           <nav className="desktop-nav">
-            {navItems.map((n)=><button key={n.id} className={activeSection===n.id?"active":""} onClick={()=>scrollTo(n.id)}>{n.label}</button>)}
+            {navItems.map((n)=>n.kind==="url"
+              ? <a key={n.id} href={n.target} target="_blank" rel="noreferrer">{n.label}</a>
+              : <button key={n.id} className={activeSection===n.target?"active":""} onClick={()=>scrollTo(n.target)}>{n.label}</button>)}
           </nav>
           <div className="nav-actions">
             <button className="language-btn" onClick={()=>setLang(lang==="EN"?"KH":"EN")}><Globe2 size={16}/>{lang==="EN"?"ខ្មែរ":"English"}<ChevronDown size={14}/></button>
@@ -238,7 +259,7 @@ function App() {
             <button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
           </div>
         </div>
-        {menuOpen && <div className="mobile-nav">{navItems.map((n)=><button key={n.id} onClick={()=>scrollTo(n.id)}>{n.label}<ArrowRight size={15}/></button>)}</div>}
+        {menuOpen && <div className="mobile-nav">{navItems.map((n)=>n.kind==="url"?<a key={n.id} href={n.target} target="_blank" rel="noreferrer">{n.label}<ArrowRight size={15}/></a>:<button key={n.id} onClick={()=>scrollTo(n.target)}>{n.label}<ArrowRight size={15}/></button>)}</div>}
       </header>
 
       <main id="home">
@@ -284,7 +305,8 @@ function App() {
         <section id="experiences" className="experience-section">
           <div className="container">
             <div className="section-heading light-heading"><div><div className="eyebrow light"><span></span>{t.experiences}</div><h2>{t.expTitle}</h2><p>{t.expText}</p></div></div>
-            <div className="experience-grid">{experiences.map((e,i)=>{const Icon=e.icon;return <article className="experience-card" key={e.title}><span className="experience-number">0{i+1}</span><div className="experience-icon"><Icon size={25}/></div><h3>{lang==="KH"?e.kh:e.title}</h3><p>{e.text}</p><ArrowUpRight className="experience-arrow" size={19}/></article>})}</div>
+            <div className="experience-grid">{liveExperiences.map((e,i)=>{const Icon=experienceIcon(e.icon);return <article className="experience-card" key={e.id}><span className="experience-number">0{i+1}</span><div className="experience-icon"><Icon size={25}/></div><h3>{lang==="KH"?(e.kh||e.title):e.title}</h3><p>{e.text}</p><ArrowUpRight className="experience-arrow" size={19}/></article>})}</div>
+            {liveExperiences.length===0&&<div className="empty-state light-empty">New experiences are coming soon.</div>}
           </div>
         </section>
 
@@ -298,6 +320,38 @@ function App() {
           </div>
         </section>
 
+        <section id="reviews" className="reviews-section">
+          <div className="container">
+            <div className="section-heading"><div><div className="eyebrow"><span></span>{t.reviewsEyebrow}</div><h2>{t.reviewsTitle}</h2><p>{t.reviewsText}</p></div></div>
+            <div className="reviews-grid">
+              {liveReviews.map((r) => {
+                const initials = r.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+                const rating = Number(r.rating) || 5;
+                return <article className="review-card" key={r.id}>
+                  <div className="review-stars">{[0,1,2,3,4].map((i) => <Star key={i} size={14} className={i < rating ? "filled" : ""}/>)}</div>
+                  <p>“{r.text}”</p>
+                  <div className="review-author"><span className="review-avatar">{initials || "V"}</span><div><b>{r.name}</b><small>{r.country}</small></div></div>
+                </article>;
+              })}
+            </div>
+            {liveReviews.length===0&&<div className="empty-state">No reviews yet.</div>}
+          </div>
+        </section>
+
+        <section id="faq" className="faq-section">
+          <div className="container faq-layout">
+            <div className="faq-copy"><div className="eyebrow"><span></span>{t.faqEyebrow}</div><h2>{t.faqTitle}</h2><p>{t.faqText}</p></div>
+            <div className="faq-list">
+              {liveFaqs.map((f) => {
+                const q = lang==="KH" ? (f.questionKh || f.question) : f.question;
+                const a = lang==="KH" ? (f.answerKh || f.answer) : f.answer;
+                return <details className="faq-item" key={f.id}><summary>{q}<ChevronDown size={17}/></summary><p>{a}</p></details>;
+              })}
+              {liveFaqs.length===0&&<div className="empty-state">No questions yet.</div>}
+            </div>
+          </div>
+        </section>
+
         <section className="impact-section"><div className="container impact-inner"><div><div className="eyebrow light"><span></span>{t.impact}</div><h2>{t.impactTitle}</h2><p>{t.impactText}</p></div><div className="impact-stats"><div><strong>01</strong><span>Nature<br/>conservation</span></div><div><strong>02</strong><span>Community<br/>opportunity</span></div><div><strong>03</strong><span>Responsible<br/>travel</span></div></div></div></section>
 
         <section id="contact" className="page-section container contact-layout single-contact">
@@ -308,7 +362,7 @@ function App() {
         <CallToAction t={t} onClick={openBooking}/>
       </main>
 
-      <Footer t={t} settings={db.settings} onNavigate={scrollTo} onAdmin={openAdmin}/>
+      <Footer t={t} settings={db.settings} navItems={navItems} onNavigate={scrollTo} onAdmin={openAdmin}/>
       <button className="admin-shortcut" onClick={openAdmin}><LayoutDashboard size={16}/> {t.admin}</button>
     </> : <AdminRoot onExit={closeAdmin}/>}
 
@@ -318,10 +372,6 @@ function App() {
 function PageTitle({eyebrow,title,text}) { return <div className="page-title"><div className="eyebrow"><span></span>{eyebrow}</div><h1>{title}</h1><p>{text}</p></div>; }
 
 function CallToAction({t,onClick}) { return <section className="cta-section"><div className="container cta-inner"><div><div className="eyebrow light"><span></span>YOUR JOURNEY MATTERS</div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><button className="btn btn-lime" onClick={onClick}>{t.ctaButton}<ArrowUpRight size={17}/></button></div></section>; }
-
-function AboutPage({t,lang,onBook}) {
-  return <><section className="inner-hero"><img src={image("photo-1511497584788-876760111969",1800)} alt="Forest"/><div className="inner-hero-shade"/><div className="container"><div className="eyebrow light"><span/>OUR STORY</div><h1>{t.storyTitle}</h1><p>{t.storyText}</p></div></section><section className="section container about-content"><div><div className="eyebrow"><span/>WHO WE ARE</div><h2>{lang==="KH"?"ធម្មជាតិរឹងមាំ នៅពេលសហគមន៍រឹងមាំ":"A thriving forest starts with thriving communities."}</h2></div><div><p>{t.storyText}</p><p>We believe ecotourism can create a positive connection between visitors, local communities and the natural environment. Our goal is to share meaningful experiences while encouraging respect for local culture and conservation priorities.</p><button className="btn btn-dark" onClick={onBook}>{t.book}<ArrowUpRight size={17}/></button></div></section><section className="values-band"><div className="container values-grid">{[{i:Leaf,t:"Care for nature",d:"Respect ecosystems and protect biodiversity."},{i:Users,t:"Community first",d:"Celebrate local knowledge and opportunities."},{i:Heart,t:"Travel with purpose",d:"Create positive and lasting connections."}].map(v=>{const I=v.i;return <div><I/><h3>{v.t}</h3><p>{v.d}</p></div>})}</div></section></>;
-}
 
 function ContactForm({t}) {
   const [form,setForm]=useState({name:"",email:"",message:""});
@@ -334,10 +384,6 @@ function ContactForm({t}) {
     setSent(true);
   };
   return <form className="contact-form" onSubmit={submit}><label>{t.name}<input required value={form.name} onChange={e=>{setSent(false);setForm({...form,name:e.target.value})}} placeholder="Your name"/></label><label>{t.email}<input required type="email" value={form.email} onChange={e=>{setSent(false);setForm({...form,email:e.target.value})}} placeholder="you@example.com"/></label><label>{t.message}<textarea required rows="5" value={form.message} onChange={e=>{setSent(false);setForm({...form,message:e.target.value})}} placeholder="Write your message..."/></label><button className="btn btn-dark" type="submit">{t.sendMessage}<ArrowUpRight size={17}/></button>{sent?<small className="form-note success-note">{t.contactSuccess}</small>:<small className="form-note">Saved to the admin inbox in this browser.</small>}</form>;
-}
-
-function ContactPage({t,settings}) {
-  return <section className="page-section container contact-layout"><div><PageTitle eyebrow="GET IN TOUCH" title={t.contactTitle} text={t.contactText}/><div className="contact-details"><span><MapPin/> {settings.address}</span><span><Mail/> {settings.contactEmail}</span><span><Phone/> {settings.phone}</span></div></div><ContactForm t={t}/></section>;
 }
 
 function BookingModal({t,lang,destinations,onClose}) {
@@ -367,9 +413,8 @@ function BookingModal({t,lang,destinations,onClose}) {
     </div>{error?<p className="ui-inline-error modal-error">{error}</p>:null}<div className="modal-actions"><button type="button" className="btn btn-outline" onClick={onClose}>{t.close}</button><button type="submit" className="btn btn-dark" disabled={!destinations.length}>{t.send}<ArrowRight size={16}/></button></div><small className="form-note">Saved to this browser and visible in the admin dashboard.</small></form></>}
   </div></div>;
 }
-function Footer({t,settings,onNavigate,onAdmin}) {
-  const items = [["home","Home"],["about","About us"],["destinations","Destinations"],["experiences","Experiences"],["gallery","Gallery"],["contact","Contact"]];
-  return <footer className="footer"><div className="container"><div className="footer-main"><div className="footer-brand"><div className="brand footer-logo"><span className="brand-mark"><Trees/></span><span className="brand-copy"><strong>{(settings.siteName||"Community Forest").toUpperCase()}</strong><small>{settings.siteTagline||"ECOTOURISM · CAMBODIA"}</small></span></div><p>{settings.footerText||t.footerText}</p><div className="socials"><a href="#instagram" aria-label="Instagram"><Instagram/></a><a href="#facebook" aria-label="Facebook"><Facebook/></a><a href="#youtube" aria-label="YouTube"><Youtube/></a></div></div><div className="footer-links"><h4>EXPLORE</h4>{items.map(([id,x])=><button key={id} onClick={()=>onNavigate(id)}>{x}</button>)}</div><div className="footer-links"><h4>GET IN TOUCH</h4><span><MapPin/> {settings.address}</span><span><Mail/> {settings.contactEmail}</span><button onClick={()=>onNavigate("contact")}>Contact us <ArrowUpRight/></button></div></div><div className="footer-bottom"><span>© 2026 Community Forest Ecotourism</span><span>{settings.footerText||t.footerText}</span><button onClick={onAdmin}>Admin portal <ArrowUpRight size={14}/></button></div></div></footer>;
+function Footer({t,settings,navItems,onNavigate,onAdmin}) {
+  return <footer className="footer"><div className="container"><div className="footer-main"><div className="footer-brand"><div className="brand footer-logo"><span className="brand-mark"><Trees/></span><span className="brand-copy"><strong>{(settings.siteName||"Community Forest").toUpperCase()}</strong><small>{settings.siteTagline||"ECOTOURISM · CAMBODIA"}</small></span></div><p>{settings.footerText||t.footerText}</p><div className="socials"><a href="#instagram" aria-label="Instagram"><Instagram/></a><a href="#facebook" aria-label="Facebook"><Facebook/></a><a href="#youtube" aria-label="YouTube"><Youtube/></a></div></div><div className="footer-links"><h4>EXPLORE</h4>{navItems.map((n)=>n.kind==="url"?<a key={n.id} href={n.target} target="_blank" rel="noreferrer">{n.label}</a>:<button key={n.id} onClick={()=>onNavigate(n.target)}>{n.label}</button>)}</div><div className="footer-links"><h4>GET IN TOUCH</h4><span><MapPin/> {settings.address}</span><span><Mail/> {settings.contactEmail}</span><button onClick={()=>onNavigate("contact")}>Contact us <ArrowUpRight/></button></div></div><div className="footer-bottom"><span>© 2026 Community Forest Ecotourism</span><span>{settings.footerText||t.footerText}</span><button onClick={onAdmin}>Admin portal <ArrowUpRight size={14}/></button></div></div></footer>;
 }
 
 createRoot(document.getElementById("root")).render(<App/>);

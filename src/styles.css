@@ -298,3 +298,72 @@ html{scroll-padding-top:92px}
 .single-contact{min-height:auto;padding-top:100px;padding-bottom:100px}
 .single-contact .page-title{margin-bottom:28px}
 @media(max-width:760px){.single-contact{padding-top:70px;padding-bottom:70px}.single-about{padding-top:70px;padding-bottom:70px}}
+
+/* ============== NAV, REVIEWS, FAQ, ADMIN EXTRAS ============== */
+.desktop-nav{gap:12px}
+.desktop-nav button,.desktop-nav a{font-size:11px}
+.desktop-nav a{color:#526157;font-weight:600;padding:9px 0;text-decoration:none}
+.desktop-nav a:hover{color:#245b38}
+.mobile-nav a{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--line);color:#38523d;font-size:12px;text-decoration:none}
+.footer-links a{color:inherit;text-decoration:none;font-size:11px;padding:3px 0}
+.footer-links a:hover{color:#245b38}
+
+.reviews-section{padding:90px 0;background:#f7faf4}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card{background:#fff;border:1px solid #e6ece1;border-radius:8px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.review-stars{display:flex;gap:3px;color:#cbd6c6}
+.review-stars .filled{color:#d8a93c;fill:#d8a93c}
+.review-card p{margin:0;font-size:13px;line-height:1.75;color:#4b6052}
+.review-author{display:flex;align-items:center;gap:11px;margin-top:auto}
+.review-avatar{width:38px;height:38px;border-radius:50%;background:#e9f0e5;color:#3a6b46;display:grid;place-items:center;font-size:11px;font-weight:800}
+.review-author div{display:flex;flex-direction:column;gap:2px}
+.review-author b{font-size:11px;color:#294b33}
+.review-author small{font-size:9px;color:#8a988d}
+
+.faq-section{padding:95px 0}
+.faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.faq-copy h2{font-size:40px;margin:14px 0;color:#1d3f2a}
+.faq-copy p{font-size:13px;line-height:1.8;color:#6f8175;max-width:330px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{border:1px solid #e4ebe0;border-radius:6px;background:#fff;padding:0 18px}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;font-size:12px;font-weight:700;color:#2c4a36}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary svg{flex-shrink:0;color:#7c927f;transition:transform .2s}
+.faq-item[open] summary svg{transform:rotate(180deg)}
+.faq-item p{margin:0 0 18px;font-size:12px;line-height:1.8;color:#6b7d70}
+.light-empty{color:#c7d6c9;background:none}
+
+.nav-manager-note{display:flex;align-items:center;gap:9px;color:#6f8175;font-size:10.5px;line-height:1.6}
+.nav-manager-note svg{flex-shrink:0;color:#477c4d}
+.nav-cell{display:flex;flex-direction:column;gap:3px;max-width:320px}
+.nav-cell b{font-size:11px;color:#2b4534}
+.nav-cell small{font-size:9.5px;color:#8a988d}
+.nav-cell em{font-size:9.5px;color:#8a988d;font-style:normal;line-height:1.5;max-width:320px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.review-cell-text{margin:0;font-size:10.5px;line-height:1.6;color:#5f7265;max-width:340px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.admin-stars{display:flex;gap:2px;color:#cbd6c6}
+.admin-stars .filled{color:#d8a93c;fill:#d8a93c}
+.icon-preview-field{display:flex;flex-direction:column;gap:7px}
+.icon-preview{width:46px;height:46px}
+.icon-action:disabled{opacity:.3;cursor:not-allowed}
+.admin-sidebar{overflow-y:auto}
+.avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-photo-row{display:flex;align-items:flex-start;gap:16px}
+.profile-avatar{width:66px;height:66px;font-size:17px}
+.profile-photo-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.profile-photo-copy b{font-size:12px;color:#2b4534}
+.profile-photo-copy small{font-size:9.5px;line-height:1.6;color:#8a988d}
+.profile-photo-copy .settings-actions{margin-top:8px}
+@media(max-width:480px){.profile-photo-row{flex-direction:column}}
+@media(max-width:960px){
+  .reviews-grid{grid-template-columns:1fr 1fr}
+  .faq-layout{grid-template-columns:1fr;gap:28px}
+  .faq-copy p{max-width:none}
+}
+@media(max-width:760px){
+  .reviews-section{padding:70px 0}
+  .reviews-grid{grid-template-columns:1fr}
+  .faq-section{padding:70px 0}
+  .faq-copy h2{font-size:32px}
+  .nav-manager-note{display:none}
+}

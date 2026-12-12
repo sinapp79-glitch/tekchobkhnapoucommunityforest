@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 const DB_KEY = "cfet-db-v1";
 const SESSION_KEY = "cfet-session-v1";
-const VERSION = 1;
+const VERSION = 3;
 
 export const DEFAULT_ADMIN = {
   email: "admin@communityforest.org",
@@ -115,6 +115,133 @@ const seedGallery = [
   createdAt: monthsAgo(9 - i, 11),
 }));
 
+const seedExperiences = [
+  {
+    id: "exp_walks",
+    icon: "Footprints",
+    title: "Guided forest walks",
+    kh: "ដើរទស្សនាព្រៃជាមួយមគ្គុទ្ទេសក៍",
+    text: "Follow quiet trails and learn about native plants and forest life.",
+    active: true,
+    createdAt: monthsAgo(11, 4),
+  },
+  {
+    id: "exp_birds",
+    icon: "Binoculars",
+    title: "Bird & wildlife watching",
+    kh: "មើលសត្វស្លាប និងសត្វព្រៃ",
+    text: "Observe wildlife respectfully with knowledgeable local guides.",
+    active: true,
+    createdAt: monthsAgo(10, 12),
+  },
+  {
+    id: "exp_community",
+    icon: "Users",
+    title: "Community encounters",
+    kh: "ជួបជាមួយសហគមន៍",
+    text: "Share stories, traditions and everyday life with local hosts.",
+    active: true,
+    createdAt: monthsAgo(8, 19),
+  },
+  {
+    id: "exp_camping",
+    icon: "TentTree",
+    title: "Nature camping",
+    kh: "បោះតង់ក្នុងធម្មជាតិ",
+    text: "Slow down and enjoy a mindful night close to nature.",
+    active: true,
+    createdAt: monthsAgo(6, 7),
+  },
+];
+
+const seedNavigation = [
+  { id: "nav_home", label: "Home", kh: "ទំព័រដើម", kind: "section", target: "home", active: true },
+  { id: "nav_about", label: "About us", kh: "អំពីយើង", kind: "section", target: "about", active: true },
+  { id: "nav_destinations", label: "Destinations", kh: "គោលដៅ", kind: "section", target: "destinations", active: true },
+  { id: "nav_experiences", label: "Experiences", kh: "បទពិសោធន៍", kind: "section", target: "experiences", active: true },
+  { id: "nav_gallery", label: "Gallery", kh: "វិចិត្រសាល", kind: "section", target: "gallery", active: true },
+  { id: "nav_reviews", label: "Reviews", kh: "មតិយោបល់", kind: "section", target: "reviews", active: true },
+  { id: "nav_faq", label: "FAQ", kh: "សំណួរញឹកញាប់", kind: "section", target: "faq", active: true },
+  { id: "nav_contact", label: "Contact", kh: "ទំនាក់ទំនង", kind: "section", target: "contact", active: true },
+];
+
+const seedReviews = [
+  {
+    id: "rev_seed1",
+    name: "Sarah Johnson",
+    country: "United Kingdom",
+    rating: 5,
+    text: "The forest walk was the highlight of our trip. Our guide knew every bird call, and the community lunch felt genuinely welcoming.",
+    active: true,
+    createdAt: monthsAgo(5, 14),
+  },
+  {
+    id: "rev_seed2",
+    name: "Dara Kim",
+    country: "Cambodia",
+    rating: 5,
+    text: "A peaceful escape from the city. It was inspiring to see how the community protects the forest while sharing it with visitors.",
+    active: true,
+    createdAt: monthsAgo(3, 8),
+  },
+  {
+    id: "rev_seed3",
+    name: "Elena Rossi",
+    country: "Italy",
+    rating: 4,
+    text: "Beautiful trails and very thoughtful guides. Bring good shoes and take your time — the forest rewards a slow visit.",
+    active: true,
+    createdAt: monthsAgo(1, 22),
+  },
+];
+
+const seedFaqs = [
+  {
+    id: "faq_seed1",
+    question: "When is the best time to visit?",
+    questionKh: "តើពេលណាជាពេលវេលាល្អបំផុតសម្រាប់ការទស្សនា?",
+    answer:
+      "Community forests are open all year, but the dry season from November to April is best for forest walks and wildlife watching.",
+    answerKh:
+      "ព្រៃឈើសហគមន៍បើកទស្សនាពេញមួយឆ្នាំ ប៉ុន្តែរដូវប្រាំងពីខែវិច្ឆិកាដល់ខែមេសា គឺល្អបំផុតសម្រាប់ការដើរព្រៃ និងការមើលសត្វព្រៃ។",
+    active: true,
+    createdAt: monthsAgo(9, 3),
+  },
+  {
+    id: "faq_seed2",
+    question: "How far in advance should I book?",
+    questionKh: "តើខ្ញុំគួរកក់មុនប៉ុន្មានថ្ងៃ?",
+    answer:
+      "Please book at least three days ahead so the local guides can prepare your route, meals and transport.",
+    answerKh:
+      "សូមកក់យ៉ាងហោចណាស់ ៣ ថ្ងៃមុនដំណើរ ដើម្បីឱ្យមគ្គុទ្ទេសក៍មូលដ្ឋានរៀបចំផ្លូវ អាហារ និងការធ្វើដំណើរបាន។",
+    active: true,
+    createdAt: monthsAgo(8, 16),
+  },
+  {
+    id: "faq_seed3",
+    question: "Where does the money go?",
+    questionKh: "តើប្រាក់ចំណូលទៅណា?",
+    answer:
+      "Most of every booking supports local families, guide training and community-led forest conservation.",
+    answerKh:
+      "ប្រាក់ចំណូលភាគច្រើនពីការកក់ គាំទ្រគ្រួសារក្នុងសហគមន៍ ការបណ្តុះបណ្តាលមគ្គុទ្ទេសក៍ និងការអភិរក្សព្រៃឈើដោយសហគមន៍។",
+    active: true,
+    createdAt: monthsAgo(6, 21),
+  },
+  {
+    id: "faq_seed4",
+    question: "Can children join the tours?",
+    questionKh: "តើកុមារអាចចូលរួមដំណើរបានទេ?",
+    answer:
+      "Yes. Families are welcome, and we can choose a shorter, easier trail that suits children.",
+    answerKh:
+      "បាទ/ចាស គ្រួសារដែលមានកុមារអាចចូលរួមបាន ហើយយើងអាចជ្រើសផ្លូវខ្លី និងងាយស្រួលសម្រាប់កុមារ។",
+    active: true,
+    createdAt: monthsAgo(4, 10),
+  },
+];
+
 const seedBookings = [
   ["Sokha Chan", "sokha.chan@example.com", "Forest Trekking", 18, 2, "confirmed", 11, -6],
   ["Dara Kim", "dara.kim@example.com", "Community Visit", 19, 4, "pending", 10, -5],
@@ -159,6 +286,10 @@ function seed() {
     version: VERSION,
     meta: { seq: 1001 + seedBookings.length, visits: 0, createdAt: nowISO() },
     destinations: seedDestinations,
+    experiences: seedExperiences,
+    navigation: seedNavigation,
+    reviews: seedReviews,
+    faqs: seedFaqs,
     bookings,
     gallery: seedGallery,
     messages: [
@@ -199,6 +330,10 @@ function seed() {
       footerText:
         "Protect nature. Support communities. Travel responsibly.",
     },
+    profile: {
+      name: "Administrator",
+      avatar: "",
+    },
     auth: null,
   };
 }
@@ -226,16 +361,27 @@ function save(db) {
 
 function normalize(parsed) {
   if (!parsed || typeof parsed !== "object") return seed();
+  const base = seed();
   const filled = {
-    ...seed(),
+    ...base,
     ...parsed,
-    meta: { ...seed().meta, ...(parsed.meta || {}) },
-    settings: { ...seed().settings, ...(parsed.settings || {}) },
+    meta: { ...base.meta, ...(parsed.meta || {}) },
+    settings: { ...base.settings, ...(parsed.settings || {}) },
+    profile: { ...base.profile, ...(parsed.profile || {}) },
   };
-  if (!Array.isArray(filled.destinations)) filled.destinations = seed().destinations;
-  if (!Array.isArray(filled.bookings)) filled.bookings = seed().bookings;
-  if (!Array.isArray(filled.gallery)) filled.gallery = seed().gallery;
-  if (!Array.isArray(filled.messages)) filled.messages = seed().messages;
+  const lists = [
+    "destinations",
+    "bookings",
+    "gallery",
+    "messages",
+    "experiences",
+    "navigation",
+    "reviews",
+    "faqs",
+  ];
+  for (const key of lists) {
+    if (!Array.isArray(filled[key])) filled[key] = base[key];
+  }
   filled.version = VERSION;
   return filled;
 }
@@ -399,6 +545,148 @@ export function deleteGalleryItem(id) {
   }));
 }
 
+/* -------------------------- Experiences --------------------------- */
+
+export function addExperience(data) {
+  const item = {
+    id: uid("exp"),
+    icon: data.icon || "Leaf",
+    title: data.title.trim(),
+    kh: (data.kh || "").trim(),
+    text: (data.text || "").trim(),
+    active: data.active !== false,
+    createdAt: nowISO(),
+  };
+  mutate((db) => ({ ...db, experiences: [...db.experiences, item] }));
+  return item;
+}
+
+export function updateExperience(id, patch) {
+  mutate((db) => ({
+    ...db,
+    experiences: db.experiences.map((e) =>
+      e.id === id ? { ...e, ...patch } : e
+    ),
+  }));
+}
+
+export function deleteExperience(id) {
+  mutate((db) => ({
+    ...db,
+    experiences: db.experiences.filter((e) => e.id !== id),
+  }));
+}
+
+function moved(list, id, dir) {
+  const index = list.findIndex((x) => x.id === id);
+  const next = index + dir;
+  if (index < 0 || next < 0 || next >= list.length) return list;
+  const copy = [...list];
+  [copy[index], copy[next]] = [copy[next], copy[index]];
+  return copy;
+}
+
+export function moveExperience(id, dir) {
+  mutate((db) => ({ ...db, experiences: moved(db.experiences, id, dir) }));
+}
+
+/* --------------------------- Navigation --------------------------- */
+
+export function addNavItem(data) {
+  const item = {
+    id: uid("nav"),
+    label: data.label.trim(),
+    kh: (data.kh || "").trim(),
+    kind: data.kind === "url" ? "url" : "section",
+    target: (data.target || "").trim(),
+    active: data.active !== false,
+    createdAt: nowISO(),
+  };
+  mutate((db) => ({ ...db, navigation: [...db.navigation, item] }));
+  return item;
+}
+
+export function updateNavItem(id, patch) {
+  mutate((db) => ({
+    ...db,
+    navigation: db.navigation.map((n) =>
+      n.id === id ? { ...n, ...patch } : n
+    ),
+  }));
+}
+
+export function deleteNavItem(id) {
+  mutate((db) => ({
+    ...db,
+    navigation: db.navigation.filter((n) => n.id !== id),
+  }));
+}
+
+export function moveNavItem(id, dir) {
+  mutate((db) => ({ ...db, navigation: moved(db.navigation, id, dir) }));
+}
+
+/* ----------------------------- Reviews ---------------------------- */
+
+export function addReview(data) {
+  const item = {
+    id: uid("rev"),
+    name: data.name.trim(),
+    country: (data.country || "").trim(),
+    rating: Math.min(5, Math.max(1, Number(data.rating) || 5)),
+    text: data.text.trim(),
+    active: data.active !== false,
+    createdAt: nowISO(),
+  };
+  mutate((db) => ({ ...db, reviews: [item, ...db.reviews] }));
+  return item;
+}
+
+export function updateReview(id, patch) {
+  mutate((db) => ({
+    ...db,
+    reviews: db.reviews.map((r) => (r.id === id ? { ...r, ...patch } : r)),
+  }));
+}
+
+export function deleteReview(id) {
+  mutate((db) => ({
+    ...db,
+    reviews: db.reviews.filter((r) => r.id !== id),
+  }));
+}
+
+/* ------------------------------- FAQ ------------------------------ */
+
+export function addFaq(data) {
+  const item = {
+    id: uid("faq"),
+    question: data.question.trim(),
+    questionKh: (data.questionKh || "").trim(),
+    answer: data.answer.trim(),
+    answerKh: (data.answerKh || "").trim(),
+    active: data.active !== false,
+    createdAt: nowISO(),
+  };
+  mutate((db) => ({ ...db, faqs: [...db.faqs, item] }));
+  return item;
+}
+
+export function updateFaq(id, patch) {
+  mutate((db) => ({
+    ...db,
+    faqs: db.faqs.map((f) => (f.id === id ? { ...f, ...patch } : f)),
+  }));
+}
+
+export function deleteFaq(id) {
+  mutate((db) => ({ ...db, faqs: db.faqs.filter((f) => f.id !== id) }));
+}
+
+export function moveFaq(id, dir) {
+  mutate((db) => ({ ...db, faqs: moved(db.faqs, id, dir) }));
+}
+
 export function addMessage(input) {
   const item = {
     id: uid("msg"),
@@ -428,6 +716,10 @@ export function deleteMessage(id) {
 
 export function saveSettings(patch) {
   mutate((db) => ({ ...db, settings: { ...db.settings, ...patch } }));
+}
+
+export function saveProfile(patch) {
+  mutate((db) => ({ ...db, profile: { ...db.profile, ...patch } }));
 }
 
 export function importDb(parsed) {
